@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ENCICLOPEDIAS</title>
+  <style>
+    :root{--negro:#000;--blanco:#fff;--gris:#555;--acento:#959595;}
+    *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";}
+    body{background:var(--negro);color:var(--blanco);line-height:1.55;overflow-x:hidden;}
+    /* Fondo animado */
+    #fondo{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;overflow:hidden;}
+    .logo-caida{position:absolute;opacity:0;animation:caer 15s infinite linear;width:60px;height:auto;}
+    @keyframes caer{
+      0%{transform:translateY(-100px) rotate(0deg);opacity:0;}
+      10%{opacity:.2;}
+      90%{opacity:.1;}
+      100%{transform:translateY(100vh) rotate(360deg);opacity:0;}
+    }
+    .container{max-width:1100px;margin:auto;padding:20px;position:relative;z-index:1;}
+    header{text-align:center;padding:40px 0;}
+    header h1{font-size:3.5em;letter-spacing:4px;text-transform:uppercase;}
+    header p{font-size:1.3em;color:var(--acento);margin-top:10px;}
+    .logos-header{display:flex;justify-content:center;align-items:center;gap:40px;margin-bottom:20px;}
+    .logo-header{height:70px;}
+    .about-btn {
+      background: transparent;
+      color: #aaa;
+      border: 1px solid #aaa;
+      padding: 8px 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.9em;
+      margin-top: 15px;
+    }
+
+    .search-section{text-align:center;margin:40px 0;}
+    #buscador{width:60%;padding:14px;font-size:18px;border:2px solid var(--blanco);background:transparent;color:var(--blanco);}
+    #buscador:focus{outline:none;border-color:var(--acento);}
+    .search-section button{padding:14px 28px;font-size:18px;background:var(--blanco);color:var(--negro);border:2px solid var(--blanco);cursor:pointer;}
+    .search-section button:hover{background:var(--acento);color:var(--negro);}
+    .lenguajes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:25px;margin-top:40px;}
+    .lenguaje-card{background:rgba(255,255,255,.05);border:2px solid var(--blanco);padding:25px;cursor:pointer;transition:all .3s ease;display:flex;flex-direction:column;text-align:center;}
+    .lenguaje-card:hover{transform:translateY(-5px);box-shadow:0 0 15px var(--acento);}
+    .card-logo-container{height:90px;margin-bottom:15px;display:flex;align-items:center;justify-content:center;}
+    .card-logo{max-height:100%;max-width:150px;width:auto;height:auto;}
+    .lenguaje-card h3{font-size:1.7em;margin-bottom:8px;text-transform:uppercase;color:var(--acento);}
+    .lenguaje-card .categoria{font-size:.85em;color:var(--gris);margin-bottom:10px;text-align:center;}
+    .snippet{background:rgba(255,255,255,.1);border-left:4px solid var(--acento);padding:8px 10px;margin-top:10px;font-size:13px;overflow-x:auto;color:var(--blanco);font-family:'Courier New',Courier,monospace;}
+    .modal{display:none;position:fixed;z-index:1000;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,.9);}
+    .modal-content{background:var(--negro);margin:3% auto;padding:30px;border:3px solid var(--acento);width:90%;max-width:800px;max-height:85vh;overflow-y:auto;color:var(--blanco);}
+    .close{color:var(--blanco);float:right;font-size:36px;font-weight:bold;cursor:pointer;}
+    .close:hover{color:var(--acento);}
+    .modal h2{font-size:2.1em;margin-bottom:12px;text-transform:uppercase;color:var(--acento);}
+    .modal h3{font-size:1.25em;margin-top:20px;margin-bottom:8px;border-bottom:2px solid var(--acento);padding-bottom:6px;}
+    .modal pre{background:rgba(255,255,255,.1);padding:12px;border-left:4px solid var(--acento);overflow-x:auto;font-size:14px;color:var(--blanco);font-family:'Courier New',Courier,monospace;}
+    .modal ul{list-style:square;margin-left:22px;}
+    #aboutModal ul { list-style: none; padding: 0; }
+    #aboutModal li { margin-bottom: 10px; font-size: 1.1em; }
+    .modal img{display:block;max-width:100px;height:auto;margin:10px auto 20px;border:2px solid var(--acento);border-radius:4px;}
+    .modal a{color:var(--acento);font-weight:bold;}
+    /* Quiz */
+    #gameSection{background:rgba(255,255,255,.05);border:2px dashed var(--acento);padding:25px;margin-top:50px;text-align:center;}
+    #gameSection h2{margin-bottom:15px;color:var(--acento);}
+    #codeBox{background:var(--negro);color:#0f0;font-family:'Courier New',monospace;padding:15px;margin:15px auto;width:85%;max-width:600px;font-size:16px;text-align:left;white-space:pre-wrap;border:2px solid var(--acento);}
+    .gameBtn{padding:10px 20px;margin:6px;font-size:16px;border:2px solid var(--blanco);background:transparent;color:var(--blanco);cursor:pointer;transition:.2s;}
+    .gameBtn:hover{background:var(--acento);color:var(--negro);}
+    .ok{background:#d4ffd4 !important;color:var(--negro);}
+    .ko{background:#ffd4d4 !important;color:var(--negro);}
+    footer{text-align:center;padding:40px 20px 20px;color:var(--gris);}
+    @media(max-width:768px){header h1{font-size:2.2em;}#buscador{width:85%;}.modal-content{width:95%;padding:20px;}}
+  </style>
+</head>
+<body>
+
+<div id="fondo"></div>
+
+<header>
+  <div class="container">
+    <div class="logos-header">
+      <img src="https://scp.cobaej.edu.mx/assets/icons/logo.png" alt="Logo 1" class="logo-header">
+      <img src="emblema.jpeg" alt="Logo 2" class="logo-header">
+    </div>
+    <h1>ENCICLOPEDIAS</h1>
+    <p>Jordan y su equipo</p>
+    <button class="about-btn" onclick="openAboutModal()">👥 Acerca del Equipo</button>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <div class="search-section">
+      <input type="text" id="buscador" placeholder="Busca lenguaje, framework, libro...">
+      <button onclick="buscar()">🔍</button>
+    </div>
+
+    <div class="lenguajes-grid" id="grid"></div>
+
+    <!-- Modal detalles -->
+    <div id="modal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="cierraModal()">&times;</span>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Modal "Acerca de" -->
+    <div id="aboutModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeAboutModal()">&times;</span>
+        <h2> Nuestro Equipo</h2>
+        <ul>
+          <li><strong>Lider del equipo:</strong> Jordan Aron Ledesma Alvarez</li>
+          <li><strong>Coordinadora de Calidad:</strong> Laura Alicia Osoria Uribe</li>
+          <li><strong>Líder de Diseño:</strong> Estefanía del Rosario Bobadilla Osoria</li>
+          <li><strong>Desarrolladora Principal:</strong> Elizabeth del Rosario Bobadilla Osoria</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Quiz sin tiempo -->
+    <section id="gameSection">
+      <h2>Practica: ¿A qué lenguaje pertenece este código?</h2>
+      <div id="codeBox"></div>
+      <div id="opciones"></div>
+      <p>Puntos: <span id="puntos">0</span></p>
+      <button class="gameBtn" onclick="iniciaJuego()">Iniciar / Reiniciar</button>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <p>&copy; 2024 Jordan y su equipo – Enciclopedias de Programación</p>
+</footer>
+
+<script>
+/* ---------- BASE DE DATOS MEGA-PLUS ---------- */
+const datos=[
+  {
+    nombre:"HTML",
+    categoria:"Lenguaje de Marcado",
+    desc:"Base estructural de toda página web",
+    historia:"Tim Berners-Lee (1991). Evolución simple de SGML.",
+    curiosidad:"No es de programación: no tiene lógica ni variables.",
+    sintaxis:"Etiquetas <> con atributos key=\"value\".",
+    tiposDatos:"No aplica (etiquetas y atributos texto).",
+    frameworks:"Ninguno (se usa con CSS frameworks: Bootstrap, Tailwind).",
+    comunidad:"W3C, WHATWG, MDN.",
+    salario:"~35 k€ junior, ~55 k€ senior (Europa).",
+    ideRecomendado:"VS Code + extensiones HTML.",
+    docOficial:"https://developer.mozilla.org/es/docs/Web/HTML",
+    libros:"‘Learning Web Design’ – Jennifer Robbins.",
+    recursosGratuitos:"MDN Web Docs, freeCodeCamp.",
+    erroresComunes:"Olvidar cerrar etiquetas, usar <div> en lugar de <section>.",
+    entrevistas:"¿Qué es la semántica? Nombra 5 etiquetas semánticas.",
+    certificaciones:"Sin certificación oficial, pero valioso: Google Mobile Web Specialist.",
+    canalesYoutube:"Fireship, Kevin Powell (también CSS).",
+    comparativas:"VS Code > Atom (desc.) > Sublime (pago).",
+    imagen:"https://cdn.pixabay.com/photo/2017/08/05/11/16/logo-2582748_640.png",
+    snippet:`<section id="main">
+  <h1 class="title">Hola</h1>
+</section>`,
+    caracteristicas:["Estándar W3C","Etiquetas semánticas","Accesibilidad nativa","Sin variables ni bucles","Compatible con cualquier navegador"],
+    aplicaciones:["Estructura web","Emails HTML","Documentación","Plantillas CMS","Libros EPUB"]
+  },
+  {
+    nombre:"CSS",
+    categoria:"Hoja de Estilos",
+    desc:"Diseño visual, layout y animaciones",
+    historia:"Håkon Wium Lie (1996). Cascade = prioridad por origen y especificidad.",
+    curiosidad:"Se pueden hacer juegos completos solo con CSS (sin JS).",
+    sintaxis:"Selectores + { propiedad: valor; }",
+    tiposDatos:"No aplica (reglas visuales).",
+    frameworks:"Bootstrap, Tailwind, Bulma, Foundation.",
+    comunidad:"CSS-Tricks, Smashing Magazine, MDN.",
+    salario:"~38 k€ junior, ~60 k€ senior (Europa).",
+    ideRecomendado:"VS Code + Live Sass Compiler.",
+    docOficial:"https://developer.mozilla.org/es/docs/Web/CSS",
+    libros:"‘CSS in Depth’ – Keith J. Grant.",
+    recursosGratuitos:"Flexbox Froggy, Grid Garden.",
+    erroresComunes:"Especificidad mal calculada, olvidar vendor-prefixes.",
+    entrevistas:"¿Cómo centrar un div? Explica flex vs grid.",
+    certificaciones:"Sin certificación oficial, pero valioso: Google Mobile Web Specialist.",
+    canalesYoutube:"Kevin Powell, Web Dev Simplified.",
+    comparativas:"Tailwind (utility) VS Bootstrap (componentes).",
+    imagen:"https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/CSS3_logo_and_wordmark.svg/340px-CSS3_logo_and_wordmark.svg.png",
+    snippet:`body {
+  display: grid;
+  place-items: center;
+  background: #000;
+}`,
+    caracteristicas:["Cascade y especificidad","Flexbox & Grid","Animaciones GPU","Custom-properties (variables)","Media-queries responsive"],
+    aplicaciones:["Diseño web","Temas oscuros","Storybooks","PDF con print-CSS","Presentaciones (reveal.js)"]
+  },
+  {
+    nombre:"JavaScript",
+    categoria:"Lenguaje de Script",
+    desc:"Programación dinámica cliente y servidor",
+    historia:"Brendan Eich, 10 días en 1995. ECMAScript desde 1997.",
+    curiosidad:"JavaScript no tiene relación con Java; el nombre fue marketing.",
+    sintaxis:"function, =>, async/await, destructuring",
+    tiposDatos:"number, string, boolean, object, symbol, bigint, undefined, null.",
+    frameworks:"React, Vue, Angular, Svelte, Next, Nuxt, Express, Nest.",
+    comunidad:"npm, StackOverflow, JSConf, NodeSummit.",
+    salario:"~45 k€ junior, ~75 k€ senior (Europa).",
+    ideRecomendado:"VS Code, WebStorm.",
+    docOficial:"https://developer.mozilla.org/es/docs/Web/JavaScript",
+    libros:"‘Eloquent JavaScript’ – Marijn Haverbeke.",
+    recursosGratuitos:"freeCodeCamp, JavaScript.info.",
+    erroresComunes:"== vs ===, hoisting, olvidar return en arrow functions.",
+    entrevistas:"¿Qué es el event-loop? Explica promesas vs async/await.",
+    certificaciones:"Sin certificación oficial, pero valioso: AWS Certified Developer.",
+    canalesYoutube:"Fireship, Web Dev Simplified, The Net Ninja.",
+    comparativas:"React (librería) VS Vue (progresivo) VS Angular (framework).",
+    imagen:"https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/JavaScript-logo.png/500px-JavaScript-logo.png",
+    snippet:`const fib = n => n <= 1 ? n : fib(n-1) + fib(n-2);
+console.log(fib(10));`,
+    caracteristicas:["Interpretado JIT","First-class functions","Event-loop asíncrono","Prototipos > clases","Multiplataforma (Node, Deno, Bun)"],
+    aplicaciones:["Frontend interactivo","Backend (Express, Nest)","Móvil (React Native)","Escritorio (Electron)","IoT, AWS Lambda"]
+  },
+  {
+    nombre:"Python",
+    categoria:"Multiparadigma / Alto Nivel",
+    desc:"Legible y poderoso: scripts → inteligencia artificial",
+    historia:"Guido van Rossum, 1991. Nombre de Monty Python.",
+    curiosidad:"El Zen of Python (import this) es un poema técnico.",
+    sintaxis:"Indentación significativa, no llaves",
+    tiposDatos:"int, float, str, list, tuple, dict, set, bool, None.",
+    frameworks:"Django, Flask, FastAPI, TensorFlow, PyTorch, Pandas.",
+    comunidad:"PyCon, Real Python, Python.org.",
+    salario:"~48 k€ junior, ~80 k€ senior (Europa).",
+    ideRecomendado:"PyCharm, VS Code, JupyterLab.",
+    docOficial:"https://docs.python.org/es/",
+    libros:"‘Automate the Boring Stuff’ – Al Sweigart.",
+    recursosGratuitos:"Python Tutor, Kaggle Learn.",
+    erroresComunes:"Mutar listas mientras iteramos, olvidar virtualenv.",
+    entrevistas:"¿Qué es un decorator? Explica GIL.",
+    certificaciones:"PCAP (Python Institute), Microsoft AI-900.",
+    canalesYoutube:"Corey Schafer, Tech With Tim.",
+    comparativas:"Django (baterías) VS Flask (micro) VS FastAPI (velocidad).",
+    imagen:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkdgUkYVq9-UPHtkrQyNzA1t-hCdSG65-XYw&s",
+    snippet:`def quicksort(arr):
+    return arr if len(arr) <= 1 else \
+           quicksort([x for x in arr[1:] if x < arr[0]]) + \
+           [arr[0]] + \
+           quicksort([x for x in arr[1:] if x >= arr[0]])`,
+    caracteristicas:["Tipado dinámico fuerte","Baterías incluidas","List-comprehensions","Decoradores y metaclases","Ecosistema científico gigante"],
+    aplicaciones:["Data Science","Machine Learning","Web (Django/Flask)","Automatización","Ciberseguridad"]
+  },
+  {
+    nombre:"Java",
+    categoria:"Orientado a Objetos / Empresarial",
+    desc:"Portable y robusto para grandes sistemas",
+    historia:"Sun Microsystems, 1995. Comprado por Oracle.",
+    curiosidad:"El logo es una taza de café (Java = isla + café).",
+    sintaxis:"Clases públicas, tipado fuerte",
+    tiposDatos:"byte, short, int, long, float, double, char, boolean.",
+    frameworks:"Spring, Spring Boot, Jakarta EE, Hibernate.",
+    comunidad:"Dev.java, JUGs, SpringOne.",
+    salario:"~50 k€ junior, ~85 k€ senior (Europa).",
+    ideRecomendado:"IntelliJ IDEA, Eclipse, VS Code.",
+    docOficial:"https://docs.oracle.com/en/java/",
+    libros:"‘Effective Java’ – Joshua Bloch.",
+    recursosGratuitos:"Java RoadMap, Spring Guides.",
+    erroresComunes:"NullPointerException, olvidar @Override, usar == en Strings.",
+    entrevistas:"Explica hashCode/equals, ciclo de vida de un bean Spring.",
+    certificaciones:"Oracle Certified Professional, Spring Professional.",
+    canalesYoutube:"Java Brains, Telusko.",
+    comparativas:"Spring (peso) VS Quarkus (ligero nativo) VS Micronaut.",
+    imagen:"https://images.seeklogo.com/logo-png/15/2/java-logo-png_seeklogo-158094.png",
+    snippet:`record Point(int x, int y) {}
+Point p = new Point(3, 4);`,
+    caracteristicas:["Bytecode + JVM","Garbage collector","Multi-hilo integrado","Backward compatibility","Ecosistema empresarial"],
+    aplicaciones:["Backend empresarial","Android nativo","Microservicios cloud","Big Data (Hadoop)","Sistemas distribuidos"]
+  },
+  {
+    nombre:"C",
+    categoria:"Sistema / Procedural",
+    desc:"Máximo control y velocidad",
+    historia:"Dennis Ritchie, 1972. Para reescribir Unix.",
+    curiosidad:"De C nacieron C++, C#, Obj-C, Go, Rust, Swift…",
+    sintaxis:"Headers, punteros, malloc/free",
+    tiposDatos:"char, int, float, double, void, pointers.",
+    frameworks:"GLib, libuv, RTOS.",
+    comunidad:"ISO C, comp.lang.c, CppCon (por herencia).",
+    salario:"~52 k€ junior, ~90 k€ senior (Europa).",
+    ideRecomendado:"CLion, VS Code + Clangd.",
+    docOficial:"https://en.cppreference.com/w/c",
+    libros:"‘The C Programming Language’ – Kernighan & Ritchie.",
+    recursosGratuitos:"CS50 (Harvard), Learn-C.org.",
+    erroresComunes:"Buffer overflow, olvidar free(), = vs ==",
+    entrevistas:"¿Qué es un puntero? Explica malloc vs stack.",
+    certificaciones:"Sin certificación oficial, pero valioso: Embedded C Cert.",
+    canalesYoutube:"Jacob Sorber, TheCherno.",
+    comparativas:"C (manual) VS Rust (seguro) VS Zig (moderno).",
+    imagen:"https://upload.wikimedia.org/wikipedia/commons/1/19/C_Logo.png",
+    snippet:`#include <stdio.h>
+int main(void){
+    puts("Hello, world!");
+}`,
+    caracteristicas:["Compilado a máquina","Acceso directo a memoria","Portable entre arquitecturas","Sin runtime pesado","Determinismo total"],
+    aplicaciones:["Sistemas operativos","Drivers","Sistemas embebidos","Compiladores","Bibliotecas críticas"]
+  },
+  {
+    nombre:"C++",
+    categoria:"Sistema / Multi-paradigma",
+    desc:"C con objetos y metaprogramación",
+    historia:"Bjarne Stroustrup, 1985. ‘C with Classes’.",
+    curiosidad:"Ofrece ‘zero-cost abstractions’: lo que no usas no cuesta.",
+    sintaxis:"Clases, templates, operadores sobrecargados",
+    tiposDatos:"bool, char, int, float, double, string, vector, unique_ptr…",
+    frameworks:"Qt, Boost, POCO, OpenCV, Unreal Engine.",
+    comunidad:"CppCon, ISO C++, isocpp.org.",
+    salario:"~55 k€ junior, ~95 k€ senior (Europa).",
+    ideRecomendado:"CLion, Visual Studio, Qt Creator.",
+    docOficial:"https://en.cppreference.com/",
+    libros:"‘A Tour of C++’ – Bjarne Stroustrup.",
+    recursosGratuitos:"C++ Reference, LearnCpp.com.",
+    erroresComunes:"Memory leaks, data races, olvidar virtual.",
+    entrevistas:"Explica RAII, rule of three/five, SFINAE.",
+    certificaciones:"Sin certificación oficial, pero valioso: CPA (C++ Institute).",
+    canalesYoutube:"TheCherno, CppCon.",
+    comparativas:"C++ (genérico) VS Rust (borrow) VS Go (simplicidad).",
+    imagen:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/ISO_C%2B%2B_Logo.svg/1067px-ISO_C%2B%2B_Logo.svg.png",
+    snippet:`auto factorial(int n){
+    return n<=1?1:n*factorial(n-1);
+}`,
+    caracteristicas:["Zero-cost abstractions","Templates y metaprogramación","RAII determinista","STL potente","Compatibilidad C"],
+    aplicaciones:["Videojuegos (Unreal)","Motores gráficos","Trading de alta frecuencia","Bases de datos","Real-time systems"]
+  },
+  {
+    nombre:"C#",
+    categoria:"Multiplataforma / Microsoft",
+    desc:"Moderno y productivo sobre .NET",
+    historia:"Microsoft, 2000. ECMA estandarizado.",
+    curiosidad:"El símbolo # (sharp) viene de música: un semitono más alto.",
+    sintaxis:"Propiedades, LINQ, async/await",
+    tiposDatos:"int, string, bool, decimal, DateTime, record, nullable reference.",
+    frameworks:"ASP.NET Core, Blazor, Xamarin/.NET MAUI, Unity.",
+    comunidad:"dotnet conf, .NET Foundation, StackOverflow en español.",
+    salario:"~53 k€ junior, ~88 k€ senior (Europa).",
+    ideRecomendado:"Visual Studio, Rider, VS Code.",
+    docOficial:"https://docs.microsoft.com/es-es/dotnet/",
+    libros:"‘C# in Depth’ – Jon Skeet.",
+    recursosGratuitos:"Microsoft Learn, .NET Live TV.",
+    erroresComunes:"NullReference, olvidar await, confundir ValueTask con Task.",
+    entrevistas:"Explica LINQ, dependency injection, middleware pipeline.",
+    certificaciones:"Microsoft AZ-204, Microsoft MAUI.",
+    canalesYoutube:"IAmTimCorey, Nick Chapsas.",
+    comparativas:"C# (JIT) VS Java (JVM) VS Kotlin (interop).",
+    imagen:"https://upload.wikimedia.org/wikipedia/commons/4/4f/Csharp_Logo.png",
+    snippet:`var data = await context.Users
+            .Where(u => u.Age > 18)
+            .Select(u => u.Name)
+            .ToListAsync();`,
+    caracteristicas:["JIT y AOT","Garbage collector","Async/await nativo","LINQ funcional","Multiplataforma (.NET 6+)"],
+    aplicaciones:["Aplicaciones Windows","Web (ASP.NET)","Móvil (.NET MAUI)","Videojuegos (Unity)","Servicios Azure"]
+  },
+  {
+    nombre:"PHP",
+    categoria:"Servidor / Script",
+    desc:"Creado para páginas dinámicas; impulsa la web",
+    historia:"Rasmus Lerdorf, 1994. ‘Personal Home Page Tools’.",
+    curiosidad:"Significado recursivo: PHP: Hypertext Preprocessor.",
+    sintaxis:"Variables con $, arrays asociativos",
+    tiposDatos:"string, int, float, bool, array, object, null.",
+    frameworks:"Laravel, Symfony, CodeIgniter, WordPress.",
+    comunidad:"PHP.net, Laravel Spain, WordCamp.",
+    salario:"~42 k€ junior, ~70 k€ senior (Europa).",
+    ideRecomendado:"PhpStorm, VS Code.",
+    docOficial:"https://www.php.net/manual/es/",
+    libros:"‘Modern PHP’ – Josh Lockhart.",
+    recursosGratuitos:"PHP The Right Way, Laravel News.",
+    erroresComunes:"== vs ===, olvidar isset(), mezclar lógica y vista.",
+    entrevistas:"¿Qué es Composer? Explica PSR-4, middleware Laravel.",
+    certificaciones:"Zend Certified PHP Engineer (ya no oficial, pero válido).",
+    canalesYoutube:"Laravel Daily, Codecourse.",
+    comparativas:"Laravel (baterías) VS Symfony (componentes) VS WordPress (CMS).",
+    imagen:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/PHP-logo.svg/2560px-PHP-logo.svg.png",
+    snippet:`$frutas = ["manzana", "pera"];
+array_map(fn($f) => strtoupper($f), $frutas);`,
+    caracteristicas:["Integración HTML sencilla","Tipado débil dinámico","CMS gigantes (WP, Drupal)","Composer y PSR","Ciclo request/response"],
+    aplicaciones:["WordPress (40 % web)","e-Commerce (WooCommerce)","APIs REST","CMS y blogs","Laravel/Symfony empresarial"]
+  },
+  {
+    nombre:"Ruby",
+    categoria:"Script / OO puro",
+    desc:"Optimizado para la felicidad del desarrollador",
+    historia:"Yukihiro Matsumoto, 1995. Influencias: Perl, Smalltalk, Lisp.",
+    curiosidad:"Todo es objeto: 5.times { puts ‘hi’ }.",
+    sintaxis:"Bloques, símbolos, DSLs naturales",
+    tiposDatos:"String, Integer, Float, NilClass, TrueClass, FalseClass, Array, Hash.",
+    frameworks:"Ruby on Rails, Sinatra, Hanami, Jekyll.",
+    comunidad:"RubyConf, RailsConf, RubySpain.",
+    salario:"~49 k€ junior, ~82 k€ senior (Europa).",
+    ideRecomendado:"RubyMine, VS Code.",
+    docOficial:"https://ruby-doc.org/",
+    libros:"‘Programming Ruby’ (Pickaxe).",
+    recursosGratuitos:"GoRails, Rails Tutorial.",
+    erroresComunes:"Olvidar yield, confundir símbolos con strings, N+1 queries.",
+    entrevistas:"¿Qué es un bloque? Explica ActiveRecord callbacks.",
+    certificaciones:"Sin certificación oficial, pero valioso: Ruby Association.",
+    canalesYoutube:"GoRails, Drifting Ruby.",
+    comparativas:"Rails (convention) VS Sinatra (micro) VS Hanami (moderno).",
+    imagen:"https://upload.wikimedia.org/wikipedia/commons/f/f1/Ruby_logo.png",
+    snippet:`3.times { |i| puts "Ruby #{i}" }`,
+    caracteristicas:["OO todo es objeto","Bloques y mixins","Metaprogramación fácil","Convención > configuración","RubyGems y Bundler"],
+    aplicaciones:["Ruby on Rails","Scripts DevOps","Prototipos rápidos","Jekyll (sitios estáticos)","Chef, Vagrant"]
+  },
+  {
+    nombre:"Swift",
+    categoria:"Multi-paradigma / Apple",
+    desc:"Rápido, seguro y expresivo para iOS y más",
+    historia:"Apple, 2014. Open-source desde 2015.",
+    curiosidad:"Compila con LLVM y ofrece performance de C.",
+    sintaxis:"Optionales, guard-let, PATs",
+    tiposDatos:"Int, String, Double, Bool, Optional, enum, struct, class.",
+    frameworks:"SwiftUI, Vapor (server), Combine, CoreML.",
+    comunidad:"Swift.org, Hacking with Swift, iOS Dev Weekly.",
+    salario:"~55 k€ junior, ~90 k€ senior (Europa).",
+    ideRecomendado:"Xcode, AppCode, VS Code.",
+    docOficial:"https://swift.org/documentation/",
+    libros:"‘Hacking with Swift’ – Paul Hudson.",
+    recursosGratuitos:"Swift Playgrounds, 100 Days of Swift.",
+    erroresComunes:"Force-unwrap optionales, confundir struct vs class, olvidar @State.",
+    entrevistas:"Explica optionales, Combine publishers, SwiftUI re-render.",
+    certificaciones:"Apple Certified – App Development with Swift.",
+    canalesYoutube:"Paul Hudson, Sean Allen.",
+    comparativas:"SwiftUI (declarativo) VS UIKit (imperativo) VS Flutter (cross).",
+    imagen:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Swift_logo.svg/1200px-Swift_logo.svg.png",
+    snippet:`let nums = [1,2,3]
+let sum = nums.reduce(0, +)
+print(sum)`,
+    caracteristicas:["Tipado seguro (optionales)","Memory-safe por defecto","LLVM y AOT","Interoperabilidad ObjC","SwiftUI declarativo"],
+    aplicaciones:["iOS/iPadOS nativo","macOS y watchOS","Servidores (Vapor)","Machine Learning (CoreML)","Apps cross-platform (SwiftUI)"]
+  }
+];
+
+/* ---------- PINTAR TARJETAS ---------- */
+function pintar(lista=datos){
+  const g=document.getElementById('grid');
+  g.innerHTML='';
+  lista.forEach(l=>{
+    const c=document.createElement('div');
+    c.className='lenguaje-card';
+    c.onclick=()=>verDetalle(l);
+    c.innerHTML=`
+      <div class="card-logo-container">
+        <img src="${l.imagen}" alt="Logo ${l.nombre}" class="card-logo">
+      </div>
+      <h3>${l.nombre}</h3>
+      <div class="categoria">${l.categoria}</div>
+      <div>${l.desc}</div>
+      <pre class="snippet" style="margin-top: auto;">${l.snippet}</pre>`;
+    g.appendChild(c);
+  });
+}
+function verDetalle(l){
+  const mb=document.getElementById('modal-body');
+  mb.innerHTML=`
+    <h2>${l.nombre}</h2>
+    <img src="${l.imagen}" alt="Logo de ${l.nombre}">
+    <p><strong>Categoría:</strong> ${l.categoria}</p>    
+    <h3>Historia</h3><p>${l.historia}</p>
+    <h3>Curiosidad</h3><p>${l.curiosidad}</p>
+    <h3>Sintaxis clave</h3><p>${l.sintaxis}</p>
+    <h3>Tipos de datos básicos</h3><p>${l.tiposDatos}</p>
+    <h3>Frameworks más usados</h3><p>${l.frameworks}</p>
+    <h3>Comunidad</h3><p>${l.comunidad}</p>
+    <h3>Salario medio Europa</h3><p>${l.salario}</p>
+    <h3>IDE recomendado</h3><p>${l.ideRecomendado}</p>
+    <h3>Documentación oficial</h3><p><a href="${l.docOficial}" target="_blank">${l.docOficial}</a></p>
+    <h3>Libros recomendados</h3><p>${l.libros}</p>
+    <h3>Recursos gratuitos</h3><p>${l.recursosGratuitos}</p>
+    <h3>Errores comunes</h3><p>${l.erroresComunes}</p>
+    <h3>Preguntas de entrevista</h3><p>${l.entrevistas}</p>
+    <h3>Certificaciones</h3><p>${l.certificaciones}</p>
+    <h3>Canales de YouTube</h3><p>${l.canalesYoutube}</p>
+    <h3>Comparativas</h3><p>${l.comparativas}</p>
+    <h3>Ejemplo</h3><pre>${l.snippet}</pre>
+    <h3>Características</h3><ul>${l.caracteristicas.map(x=>`<li>${x}</li>`).join('')}</ul>
+    <h3>Aplicaciones</h3><ul>${l.aplicaciones.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  document.getElementById('modal').style.display='block';
+}
+function cierraModal(){document.getElementById('modal').style.display='none';}
+function buscar(){
+  const t=document.getElementById('buscador').value.toLowerCase();
+  pintar(datos.filter(l=>Object.values(l).some(v=>String(v).toLowerCase().includes(t))));
+}
+document.getElementById('buscador').addEventListener('keyup',buscar);
+window.onclick=e=>{if(e.target.id==='modal')cierraModal();};
+
+/* ---------- MODAL ACERCA DE ---------- */
+const aboutModal = document.getElementById('aboutModal');
+function openAboutModal() { aboutModal.style.display = 'block'; }
+function closeAboutModal() { aboutModal.style.display = 'none'; }
+window.addEventListener('click', e => {
+  if (e.target.id === 'aboutModal') closeAboutModal();
+});
+
+/* ---------- QUIZ SIN TIEMPO ---------- */
+const snippets=[
+  {cod:`print("Hola")`,resp:"Python"},
+  {cod:`console.log("Hola");`,resp:"JavaScript"},
+  {cod:`System.out.println("Hola");`,resp:"Java"},
+  {cod:`printf("Hola\\n");`,resp:"C"},
+  {cod:`cout << "Hola" << endl;`,resp:"C++"},
+  {cod:`Console.WriteLine("Hola");`,resp:"C#"},
+  {cod:`echo "Hola";`,resp:"PHP"},
+  {cod:`puts "Hola"`,resp:"Ruby"},
+  {cod:`print("Hola", terminator: "")`,resp:"Swift"},
+  {cod:`<h1>Hola</h1>`,resp:"HTML"},
+  {cod:`body { color: red; }`,resp:"CSS"}
+];
+let idxG,ptsG=0;
+
+function iniciaJuego(){
+  ptsG=0;
+  document.getElementById('puntos').textContent=ptsG;
+  siguientePregunta();
+}
+function siguientePregunta(){
+  idxG=Math.floor(Math.random()*snippets.length);
+  document.getElementById('codeBox').textContent=snippets[idxG].cod;
+  const opts=[snippets[idxG].resp];
+  while(opts.length<3){
+    const o=datos[Math.floor(Math.random()*datos.length)].nombre;
+    if(!opts.includes(o))opts.push(o);
+  }
+  opts.sort(()=>Math.random()-0.5);
+  document.getElementById('opciones').innerHTML=opts.map(o=>`<button class="gameBtn" onclick="comprueba('${o}')">${o}</button>`).join('');
+}
+function comprueba(resp){
+  if(resp===snippets[idxG].resp){ptsG++;document.getElementById('puntos').textContent=ptsG;}
+  else{alert("Incorrecto. Era: "+snippets[idxG].resp);}
+  setTimeout(siguientePregunta,500);
+}
+
+/* ---------- FONDO ANIMADO ---------- */
+function crearLogosAnimados(){
+  const fondo=document.getElementById('fondo');
+  const logos = datos.map(l => l.imagen).filter(Boolean); // Obtiene solo los logos que existen
+  if (logos.length === 0) return;
+
+  for(let i=0; i<25; i++){ // Crear 25 logos
+    const logoImg = document.createElement('img');
+    logoImg.src = logos[i % logos.length]; // Cicla a través de los logos disponibles
+    logoImg.className = 'logo-caida';
+    logoImg.style.left = `${Math.random() * 100}vw`;
+    logoImg.style.animationDelay = `${Math.random() * 15}s`;
+    logoImg.style.animationDuration = `${Math.random() * 10 + 10}s`; // Duración entre 10 y 20s
+    fondo.appendChild(logoImg);
+  }
+}
+window.onload=()=>{pintar();crearLogosAnimados();};
+</script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proyecto Final - Jordan y su equipo</title>
+  <style>
+    :root {
+      --negro: #0a0a14;
+      --blanco: #f0f0f0;
+      --acento1: #2306df;
+      --acento2: #d50000;
+      --gris: #555;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    body {
+      background: var(--negro);
+      color: var(--blanco);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      text-align: center;
+      padding: 20px;
+    }
+    header {
+      margin-bottom: 40px;
+    }
+    .logos-header {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      margin-bottom: 25px;
+    }
+    .logo-header {
+      height: 80px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.1);
+      padding: 5px;
+    }
+    h1 {
+      font-size: 2.8em;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--blanco);
+    }
+    header p {
+      font-size: 1.2em;
+      color: #aaa;
+      margin-top: 5px;
+    }
+    .navigation-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+    .nav-btn {
+      display: block;
+      width: 280px;
+      padding: 25px;
+      font-size: 1.2em;
+      font-weight: bold;
+      text-decoration: none;
+      color: var(--blanco);
+      border: 3px solid;
+      border-radius: 10px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .nav-btn:hover {
+      transform: translateY(-8px);
+    }
+    .btn-enciclopedia {
+      border-color: var(--acento1);
+      background: linear-gradient(45deg, rgba(35, 6, 223, 0.1), rgba(35, 6, 223, 0.3));
+    }
+    .btn-enciclopedia:hover {
+      box-shadow: 0 10px 20px rgba(35, 6, 223, 0.4);
+    }
+    .btn-utilidades {
+      border-color: var(--acento2);
+      background: linear-gradient(45deg, rgba(213, 0, 0, 0.1), rgba(213, 0, 0, 0.3));
+    }
+    .btn-utilidades:hover {
+      box-shadow: 0 10px 20px rgba(213, 0, 0, 0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logos-header">
+      <img src="https://scp.cobaej.edu.mx/assets/icons/logo.png" alt="Logo COBAEJ" class="logo-header">
+      <img src="emblema.jpeg" alt="Logo Equipo" class="logo-header">
+    </div>
+    <h1>Proyecto Final</h1>
+    <p>Jordan y su equipo</p>
+  </header>
+
+  <main>
+    <div class="navigation-buttons">
+      <a href="ENCICLOPEDIA.HTML" class="nav-btn btn-enciclopedia">📘 Enciclopedia de Programación</a>
+    </div>
+  </main>
+
+  <footer style="margin-top: 50px; font-size: 0.9em; color: var(--gris);">
+    <p>&copy; 2024 COBAEJ - Desarrollo de Proyectos</p>
+  </footer>
+
+</body>
+</html>
